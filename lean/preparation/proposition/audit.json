@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is included. The smallest shift is 6, so degrees 0 through 5 have coefficient zero. The two exceptional coefficients are each −1 by direct coefficient extraction.",
+      "clause": "coefficient-definition",
+      "conclusion": "AndrewsElBachraouiD23.coeff n is the coefficient of the specialized series at degree n.",
+      "definitions": "Set (k,m) = (2,3) in equation (1.3). The jth summand starts at 3(2j+2). Each index i contributes the two numerator factors of exponents 2j+4+2i and 2j+6+2i, and the square of the geometric inverse of exponent 2j+3+2i. For a positive d, geom d gives coefficient 1 precisely at degrees divisible by d, the series for (1 − q^d)⁻¹. Every summand with j > n starts above degree n. For i > n all three factors agree with 1 through degree n. Finset.range (n+1) therefore preserves [q^n] in both indices. Formal coefficients are also the Taylor coefficients of the source series at q = 0.",
+      "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Basic. Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 elaborate the target.",
+      "hypotheses": "The coefficient index n is any nonnegative integer. The parameters are fixed at (2,3), and the coefficient ring of the formal power series is ℤ.",
+      "nonvacuity": "Every coefficient is defined, and both exceptional degrees have strictly negative coefficient.",
+      "quantifiers": "Fix any n ∈ ℕ. The coefficient of degree n is determined by sums and products with 0 ≤ i,j ≤ n.",
+      "scope_and_credit": "George E. Andrews and Mohamed El Bachraoui posed the conjecture in 2025. The trureturing project formalized its proof as AndrewsElBachraouiFour.result at e06a13acafb2078b0f9de23b9d7aeb845b287ea0.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is included. The smallest shift is 6, so degrees 0 through 5 have coefficient zero. The two exceptional coefficients are each −1 by direct coefficient extraction.",
+      "clause": "negative-degrees",
+      "conclusion": "For every n, D′(2,3,n) is strictly negative if and only if n = 10 or n = 22.",
+      "definitions": "The sign is tested on the integer coefficient of the series from equation (1.3).",
+      "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Basic. Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 elaborate the target.",
+      "hypotheses": "The coefficient index n is any nonnegative integer. The parameters are fixed at (2,3), and the coefficient ring of the formal power series is ℤ.",
+      "nonvacuity": "Every coefficient is defined, and both exceptional degrees have strictly negative coefficient.",
+      "quantifiers": "The natural-number universal quantifier includes all degrees, including degree zero.",
+      "scope_and_credit": "George E. Andrews and Mohamed El Bachraoui posed the conjecture in 2025. The trureturing project formalized its proof as AndrewsElBachraouiFour.result at e06a13acafb2078b0f9de23b9d7aeb845b287ea0.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4ce3b28ba5246932cb5eca03f04cb45fa0ae7f846305febc497373184cdeae63",
+  "repository": "lean4human/L4H-20261208-024132-C9B7-AndrewsElBachraouiD23NegativeCoefficients",
+  "reviewer_operation": "site-review-fFUcRtQDAUT09Sn_kpq1QrR5naWuc232bgVqmS65g1I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation (1.3) fixes the coefficients of D′ and §3 Conjecture 4 fixes the parameters and classifies the negative degrees. Specializing the equation gives the shifts and the two numerator factors and squared denominator recorded in the frozen manuscript. Coefficientwise truncation preserves each coefficient. The Lean target and both portal languages quantify over all nonnegative degrees and assert both implications with the same strict inequality and the same indices.",
+  "source_digest": "ad7e7970ce1d6e9e163747c4192b1f631317a4bd71cc276413685f13a4330192",
+  "target_id": "proposition"
+}
