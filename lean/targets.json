@@ -24,6 +24,30 @@
           "value": "该命题确定这组参数下系数非负性的全部例外。由式 (3.1)，这也确定了哪些指标上，大于最小部件的偶数部件个数为奇数时的分拆数超过该个数为偶数时的分拆数。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero is included. The smallest shift is 6, so degrees 0 through 5 have coefficient zero. The two exceptional coefficients are each −1 by direct coefficient extraction.",
+        "correspondence": {
+          "conclusion": "For every n, D′(2,3,n) is strictly negative if and only if n = 10 or n = 22.",
+          "correspondence": "For a positive d, geom d gives coefficient 1 precisely at degrees divisible by d, the series for (1 − q^d)⁻¹. Every summand with j > n starts above degree n. For i > n all three factors agree with 1 through degree n. Finset.range (n+1) therefore preserves [q^n] in both indices. Formal coefficients are also the Taylor coefficients of the source series at q = 0.",
+          "definitions": "Set (k,m) = (2,3) in equation (1.3). The jth summand starts at 3(2j+2). Each index i contributes the two numerator factors of exponents 2j+4+2i and 2j+6+2i, and the square of the geometric inverse of exponent 2j+3+2i.",
+          "hypotheses": "The coefficient index n is any nonnegative integer. The parameters are fixed at (2,3), and the coefficient ring of the formal power series is ℤ.",
+          "reviewer": "site-review-fFUcRtQDAUT09Sn_kpq1QrR5naWuc232bgVqmS65g1I",
+          "scope": "The full biconditional at all degrees formalizes Conjecture 4. Equation (3.1) identifies the coefficient as D₀(2,3,n) − D₁(2,3,n).",
+          "source_statement": "Andrews and El Bachraoui, arXiv:2507.09276v1, §3, Conjecture 4, p. 4, identify 10 and 22 as the only negative degrees of the series D′(2,3). Equation (1.3) on p. 1 defines D′."
+        },
+        "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Basic. Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 elaborate the target.",
+        "domains": "Indices n, j, i and the inverse-series degree t are natural numbers. Coefficients and their order are over ℤ.",
+        "evidence": {
+          "audit_sha256": "58f1936246c7effa1b73a778d098dddd6ca9d8b79bfe6e40c3c32922804bdda4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4ce3b28ba5246932cb5eca03f04cb45fa0ae7f846305febc497373184cdeae63"
+        },
+        "nonvacuity": "Every coefficient is defined, and both exceptional degrees have strictly negative coefficient.",
+        "preparer": "site-publication-f958eeab1ed12f0344839714cd0f3874bdc1fb86",
+        "reviewer": "site-review-fFUcRtQDAUT09Sn_kpq1QrR5naWuc232bgVqmS65g1I",
+        "source_sha256": "ad7e7970ce1d6e9e163747c4192b1f631317a4bd71cc276413685f13a4330192",
+        "target_digest": "691192d47d53fa59c728647417dc50c1a9c476f59f5fa68a0b9b1516ccf3eee1"
+      },
       "source": {
         "authors": [
           "George E. Andrews",
@@ -35,7 +59,7 @@
         "revision": "f958eeab1ed12f0344839714cd0f3874bdc1fb86",
         "sha256": "ad7e7970ce1d6e9e163747c4192b1f631317a4bd71cc276413685f13a4330192"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "691192d47d53fa59c728647417dc50c1a9c476f59f5fa68a0b9b1516ccf3eee1"
     }
   }
