@@ -1,0 +1,82 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\sum_{n\\ge0} D'(2,3,n)q^n =\n\\sum_{j\\ge0}q^{3(2j+2)}\n\\frac{(q^{2j+4};q^2)_\\infty\\,(q^{2j+6};q^2)_\\infty}\n     {(q^{2j+3};q^2)_\\infty^2}.",
+      "id": "coefficient-definition",
+      "lean_fragment": "PowerSeries.coeff n\n    (∑ j ∈ Finset.range (n + 1), PowerSeries.X ^ (3 * (2 * j + 2)) *\n      ∏ i ∈ Finset.range (n + 1),\n        ((1 - PowerSeries.X ^ (2 * j + 4 + 2 * i)) *\n          (1 - PowerSeries.X ^ (2 * j + 6 + 2 * i)) *\n          AndrewsElBachraouiD23.geom (2 * j + 3 + 2 * i) ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that its negative coefficients occur exactly at degrees $10$ and $22$.",
+      "id": "negative-degrees",
+      "lean_fragment": "∀ n : ℕ, AndrewsElBachraouiD23.coeff n < 0 ↔ n = 10 ∨ n = 22",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f958eeab1ed12f0344839714cd0f3874bdc1fb86",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the exact sign classification for negative coefficients in Conjecture 4 at every nonnegative degree.",
+      "credit": "George E. Andrews and Mohamed El Bachraoui posed the conjecture in 2025. The trureturing project formalized its proof as AndrewsElBachraouiFour.result at e06a13acafb2078b0f9de23b9d7aeb845b287ea0.",
+      "motivation": "Determine every degree where the signed two-color partition count D₀ − D₁ is negative at parameters (2,3).",
+      "statement": "Let $D'(2,3,n)$ be defined by the formal power series\n$$\n\\sum_{n\\ge0} D'(2,3,n)q^n =\n\\sum_{j\\ge0}q^{3(2j+2)}\n\\frac{(q^{2j+4};q^2)_\\infty\\,(q^{2j+6};q^2)_\\infty}\n     {(q^{2j+3};q^2)_\\infty^2}.\n$$\nHere $(a;q^2)_\\infty=\\prod_{i\\ge0}(1-aq^{2i})$. Prove or disprove that its negative coefficients occur exactly at degrees $10$ and $22$.\n$$\n\\forall n\\in\\mathbb Z_{\\ge0},\\qquad D'(2,3,n)<0\n\\quad\\Longleftrightarrow\\quad (n=10\\ \\text{or}\\ n=22).\n$$",
+      "title": "Andrews and El Bachraoui’s Conjecture 4 on the negative coefficients of the two-color partition series D′(2,3)"
+    },
+    "zh": {
+      "contribution": "目标覆盖猜想 4 的全部非负次数，精确刻画负系数出现的次数。",
+      "credit": "George E. Andrews 与 Mohamed El Bachraoui 于 2025 年提出猜想。trureturing 项目在固定提交 e06a13acafb2078b0f9de23b9d7aeb845b287ea0 中以 AndrewsElBachraouiFour.result 形式化了完整证明。",
+      "motivation": "确定参数为 (2,3) 时双色分拆计数差 D₀ − D₁ 为负的全部次数。",
+      "statement": "由下列形式幂级数定义 $D'(2,3,n)$：\n$$\n\\sum_{n\\ge0} D'(2,3,n)q^n =\n\\sum_{j\\ge0}q^{3(2j+2)}\n\\frac{(q^{2j+4};q^2)_\\infty\\,(q^{2j+6};q^2)_\\infty}\n     {(q^{2j+3};q^2)_\\infty^2}.\n$$\n其中 $(a;q^2)_\\infty=\\prod_{i\\ge0}(1-aq^{2i})$。证明或否证该级数的负系数恰好出现在 $10$ 次项和 $22$ 次项。\n$$\n\\forall n\\in\\mathbb Z_{\\ge0},\\qquad D'(2,3,n)<0\n\\quad\\Longleftrightarrow\\quad (n=10\\ \\text{或}\\ n=22).\n$$",
+      "title": "Andrews 与 El Bachraoui 猜想 4：双色分拆级数 D′(2,3) 的负系数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-024132-C9B7-AndrewsElBachraouiD23NegativeCoefficients",
+  "review_scope": {
+    "boundary_cases": "Degree zero is included. The smallest shift is 6, so degrees 0 through 5 have coefficient zero. The two exceptional coefficients are each −1 by direct coefficient extraction.",
+    "correspondence": {
+      "conclusion": "For every n, D′(2,3,n) is strictly negative if and only if n = 10 or n = 22.",
+      "correspondence": "For a positive d, geom d gives coefficient 1 precisely at degrees divisible by d, the series for (1 − q^d)⁻¹. Every summand with j > n starts above degree n. For i > n all three factors agree with 1 through degree n. Finset.range (n+1) therefore preserves [q^n] in both indices. Formal coefficients are also the Taylor coefficients of the source series at q = 0.",
+      "definitions": "Set (k,m) = (2,3) in equation (1.3). The jth summand starts at 3(2j+2). Each index i contributes the two numerator factors of exponents 2j+4+2i and 2j+6+2i, and the square of the geometric inverse of exponent 2j+3+2i.",
+      "hypotheses": "The coefficient index n is any nonnegative integer. The parameters are fixed at (2,3), and the coefficient ring of the formal power series is ℤ.",
+      "reviewer": "site-review-fFUcRtQDAUT09Sn_kpq1QrR5naWuc232bgVqmS65g1I",
+      "scope": "The full biconditional at all degrees formalizes Conjecture 4. Equation (3.1) identifies the coefficient as D₀(2,3,n) − D₁(2,3,n).",
+      "source_statement": "Andrews and El Bachraoui, arXiv:2507.09276v1, §3, Conjecture 4, p. 4, identify 10 and 22 as the only negative degrees of the series D′(2,3). Equation (1.3) on p. 1 defines D′."
+    },
+    "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Basic. Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 elaborate the target.",
+    "domains": "Indices n, j, i and the inverse-series degree t are natural numbers. Coefficients and their order are over ℤ.",
+    "nonvacuity": "Every coefficient is defined, and both exceptional degrees have strictly negative coefficient.",
+    "preparer": "site-publication-f958eeab1ed12f0344839714cd0f3874bdc1fb86",
+    "reviewer": "site-review-fFUcRtQDAUT09Sn_kpq1QrR5naWuc232bgVqmS65g1I",
+    "source_sha256": "ad7e7970ce1d6e9e163747c4192b1f631317a4bd71cc276413685f13a4330192",
+    "target_digest": "691192d47d53fa59c728647417dc50c1a9c476f59f5fa68a0b9b1516ccf3eee1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George E. Andrews",
+      "Mohamed El Bachraoui"
+    ],
+    "locator": "§3, Conjecture 4, p. 4. The series is defined by equation (1.3), p. 1.",
+    "path": "README.md",
+    "prior_credit": "George E. Andrews and Mohamed El Bachraoui posed this conjecture in arXiv:2507.09276v1 (2025). The trureturing project formalized a proof of the full conjecture in AndrewsElBachraouiFour.result at commit e06a13acafb2078b0f9de23b9d7aeb845b287ea0.",
+    "revision": "f958eeab1ed12f0344839714cd0f3874bdc1fb86",
+    "sha256": "ad7e7970ce1d6e9e163747c4192b1f631317a4bd71cc276413685f13a4330192"
+  },
+  "source_digest": "ad7e7970ce1d6e9e163747c4192b1f631317a4bd71cc276413685f13a4330192",
+  "sources": {
+    "README.md": {
+      "sha256": "ad7e7970ce1d6e9e163747c4192b1f631317a4bd71cc276413685f13a4330192"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Basic\n\n/-- The geometric formal power series (1 - q^d)⁻¹ for positive d. -/\nnoncomputable def AndrewsElBachraouiD23.geom (d : ℕ) : PowerSeries ℤ :=\n  PowerSeries.mk fun t => if d ∣ t then 1 else 0\n\n/-- The coefficient of q^n in equation (1.3) at (k, m) = (2, 3).\nThe summands and product factors through index n suffice to determine this coefficient. -/\nnoncomputable def AndrewsElBachraouiD23.coeff (n : ℕ) : ℤ :=\n  PowerSeries.coeff n\n    (∑ j ∈ Finset.range (n + 1), PowerSeries.X ^ (3 * (2 * j + 2)) *\n      ∏ i ∈ Finset.range (n + 1),\n        ((1 - PowerSeries.X ^ (2 * j + 4 + 2 * i)) *\n          (1 - PowerSeries.X ^ (2 * j + 6 + 2 * i)) *\n          AndrewsElBachraouiD23.geom (2 * j + 3 + 2 * i) ^ 2))\n\n/-- Andrews and El Bachraoui, arXiv:2507.09276v1, §3, Conjecture 4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, AndrewsElBachraouiD23.coeff n < 0 ↔ n = 10 ∨ n = 22\n",
+    "state": "preparing",
+    "target_digest": "691192d47d53fa59c728647417dc50c1a9c476f59f5fa68a0b9b1516ccf3eee1"
+  },
+  "target_id": "proposition"
+}
